@@ -1,4 +1,3 @@
-
 # Contractor Lead Recovery Automation
 
 ## Project Overview
@@ -37,8 +36,7 @@ lead information.
 ## Project Status
 In development. Not ready for production use.
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## Version 0.2 - Automated Communication
 
 ### Implemented Features
@@ -68,6 +66,50 @@ Tally -> Google Sheets -> Gmail (Owner)
 - No customer reply detection
 - No reporting dashboard
 - Single-business configuration
+
+- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Version 0.3 - Lead Management System
+
+### Implemented Features
+- Customer lifecycle management
+- Structured lead status tracking
+- Follow-up permission tracking
+- Customer reply status tracking
+- Follow-up date scheduling
+- Dynamic follow-up eligibility queue
+- Conditional business logic
+
+### Follow-Up Eligibility
+A lead is eligible for review only when:
+- A valid lead record exists
+- An email address is present
+- The lead status is Estimate Sent
+- The follow-up date is valid and due
+- No automated reminders have been sent
+- Follow-up permission is Approved
+- Reply status is Awaiting Reply
+
+### Architecture
+Tally
+  -> Make
+  -> Google Sheets Lead Database
+  -> Automated Gmail Notifications
+
+Google Sheets Lead Database
+  -> Conditional Filtering
+  -> Follow-Up Queue
+
+### Known Limitations
+- Follow-up messages are not sent automatically
+- Customer replies are tracked manually
+- Permission management is manual
+- Lead status updates are manual
+- Duplicate protection is not implemented
+- Reporting dashboard is not implemented
+
+### Status
+Development prototype.
+Not ready for commercial deployment.
 
 ### Status
 Development prototype.
