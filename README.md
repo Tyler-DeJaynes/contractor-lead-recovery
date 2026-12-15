@@ -114,3 +114,78 @@ Not ready for commercial deployment.
 ### Status
 Development prototype.
 Not ready for commercial deployment.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Version 0.4 - Automated Lead Recovery
+
+### Implemented Features
+- Independent follow-up automation scenario
+- Google Sheets customer record searches
+- Multi-condition eligibility filtering
+- Date and time comparisons
+- Dynamic spreadsheet cell mapping
+- Personalized estimate follow-up emails
+- Follow-up count tracking
+- Delivery status tracking
+- Delivery timestamp logging
+- Basic duplicate-send prevention
+
+### Follow-Up Workflow
+Google Sheets - Search Rows
+  -> Date Eligibility Filter
+  -> Tools - Set Variable
+  -> Reserve Follow-Up (Sending)
+  -> Gmail - Send Email
+  -> Update Follow-Up Count
+  -> Record Timestamp
+  -> Mark Delivery as Sent
+
+### Safety Controls
+- Restricted to designated test lead
+- Restricted to controlled test email
+- Follow-up permission verification
+- Lead and reply status verification
+- Follow-up date verification
+- Delivery state verification
+- Maximum one reminder per lead
+- Automatic scheduling disabled
+
+### Known Limitations
+- Reply detection is manual
+- Opt-out tracking is manual
+- Only one automated reminder
+- No automated estimate scheduling
+- No atomic record locking
+- No guaranteed exactly-once delivery
+- Incomplete error recovery
+- Single-business configuration
+
+### Status
+Development prototype.
+Controlled email testing only.
+Not ready for commercial deployment.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### Troubleshooting 
+- Incorrect Timestamp Time Zone
+
+**Issue:**
+Follow-up timestamps were recorded in UTC instead
+of Central Time, despite specifying America/Chicago.
+
+**Suspected Root Cause:**
+Leading whitespace in the formatDate() time zone
+argument caused incorrect time zone handling.
+
+**Troubleshooting Process:**
+- Verified Google Sheets formatting.
+- Inspected Make module configuration.
+- Checked organization time zone settings.
+- Isolated the function using a Tools module.
+- Removed unnecessary whitespace.
+
+**Resolution:**
+formatDate(now;YYYY-MM-DDTHH:mm:ssZ;America/Chicago)
+
+**Lesson Learned:**
+Function argument formatting and input validation
+are important for reliable automation workflows.
